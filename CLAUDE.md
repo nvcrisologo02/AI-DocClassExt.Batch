@@ -6,8 +6,8 @@ viven en `~/.claude/CLAUDE.md` y `~/.claude/gobernanza/`.
 ## Línea de trabajo
 
 - Línea: `batch`. DocumentIA tiene tres líneas en paralelo: `core` (repo `AI DocClassExt`,
-  clon `c:/temp/MVP/documento-ia-clasificacion-mvp`), `batch` (este repo) y `agente`
-  (`DocumentIA.DocsAgent`, clon `c:/temp/MVP/DocumentIA.DocsAgent`). Regla de uso en
+  clon `C:/Users/ubf0238/source/repos/DocumentIA/documento-ia-clasificacion-mvp`), `batch` (este repo) y `agente`
+  (`DocumentIA.DocsAgent`, clon `C:/Users/ubf0238/source/repos/DocumentIA/DocumentIA.DocsAgent`). Regla de uso en
   `~/.claude/gobernanza/sesiones.md`.
 - Gobernanza: no activa. Sin Session Log; el cierre de sesión deja un paquete de traspaso en
   `docs/auxiliares/temps/<YYYY-MM-DD>/traspaso-batch-<tema>.md` (regla en `sesiones.md`).

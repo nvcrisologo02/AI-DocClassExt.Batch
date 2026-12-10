@@ -24,7 +24,7 @@ param(
     [int]$Passes = 3,
     [int]$Parallel = 2,
     [int]$MaxPages = 10,
-    [string]$Corpus = "C:\temp\MVP\corpus-golden",
+    [string]$Corpus = "C:\Users\ubf0238\source\repos\DocumentIA\corpus-golden",
     [string]$OnlyFiles = "",
     [switch]$Detached,
     [switch]$WhatIf

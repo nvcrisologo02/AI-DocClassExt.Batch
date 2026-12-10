@@ -10,8 +10,8 @@ Cadencia: un lote cada 7-10 días (decisión del usuario, 2026-11-18).
 
 1. Aparece una carpeta `LoteN` nueva en `\\srbsfsp01\VARIOS\DOCIA\para embdeddings\` (sí, `embdeddings`, con esa errata). Lote1 fue la raíz del share (v2, 2026-11-03); Lote2 → v3; Lote3 → v4.
 2. PBI hijo de la Feature AB#99948 creado **antes** de empezar, con sí del usuario (plantilla en el apartado 7). Ramas `feature/<id>-reentreno-embeddings-v<V>` desde `main` (Batch) y desde `develop` (core).
-3. Copiar el lote a local: `C:/temp/MVP/corpus-embeddings-v<V>`. Inventariar por carpeta: nombre, número de ficheros, extensiones (`.pdf`, `.PDF`, `.jpg`, otros) y tamaño. Los nombres de fichero no importan (el inventario etiqueta por carpeta), pero las extensiones sí (apartado 4).
-4. Todos los comandos se lanzan desde el clon de Batch, `c:/temp/MVP/DocumentIA.Batch/eval/clasificador-embeddings`, con `.venv/Scripts/python`: allí están el entorno y `out/` (ignorado por git, con los artefactos de todas las versiones). En un worktree no existen.
+3. Copiar el lote a local: `C:/Users/ubf0238/source/repos/DocumentIA/corpus-embeddings-v<V>`. Inventariar por carpeta: nombre, número de ficheros, extensiones (`.pdf`, `.PDF`, `.jpg`, otros) y tamaño. Los nombres de fichero no importan (el inventario etiqueta por carpeta), pero las extensiones sí (apartado 4).
+4. Todos los comandos se lanzan desde el clon de Batch, `C:/Users/ubf0238/source/repos/DocumentIA/DocumentIA.Batch/eval/clasificador-embeddings`, con `.venv/Scripts/python`: allí están el entorno y `out/` (ignorado por git, con los artefactos de todas las versiones). En un worktree no existen.
 5. Antes de reapuntar la fila de DEV: foto de la sombra de la versión vigente con `scripts/analysis/sombra-embeddings.sql` de core filtrado a su `VersionModelo`, **excluyendo el golden** (patrón `--` en `NombreArchivo` / `SubmittedBy` de format-verification). Si hay pocas ejecuciones reales, se dice el número y nada más (precedente: §15, sombra de v3).
 
 ## 2. Parámetros del corte
@@ -25,7 +25,7 @@ Con `N` el número de lote y `V = N + 1` la versión nueva:
 | Holdout nuevo | `hold<V>` | `hold5` |
 | Holdouts de la cal ampliada | `hold2` … `hold<N>` | `hold2`, `hold3`, `hold4` |
 | Origen | `share-<AAAA-MM-DD>-lote<N>` (fecha en que GDC dejó el lote) | `share-<fecha>-lote4` |
-| Corpus local | `C:/temp/MVP/corpus-embeddings-v<V>` | `corpus-embeddings-v5` |
+| Corpus local | `C:/Users/ubf0238/source/repos/DocumentIA/corpus-embeddings-v<V>` | `corpus-embeddings-v5` |
 | Inventario base | `CACHE/inventario_v<N>.csv` | `inventario_v4.csv` |
 | Inventario salida | `CACHE/inventario_v<V>.csv` | `inventario_v5.csv` |
 | Artefacto anterior / nuevo | `out/clasificador-embeddings-v<N>.json` / `-v<V>.json` | `-v4.json` / `-v5.json` |
@@ -34,7 +34,7 @@ Con `N` el número de lote y `V = N + 1` la versión nueva:
 | `--fuente-etiquetas` | la de la versión anterior con la fecha nueva añadida | `Documentos seleccionados y certificados por el equipo de GDC (share DOCIA, lotes 2026-11-03, 2026-11-04, 2026-11-18 y <fecha>)` |
 | Sección del INFORME | la siguiente libre | §17 |
 
-`CACHE` es `C:/temp/MVP/spike-embeddings-cache`.
+`CACHE` es `C:/Users/ubf0238/source/repos/DocumentIA/spike-embeddings-cache`.
 
 ## 3. Cadena de comandos
 
@@ -42,7 +42,7 @@ Con `N` el número de lote y `V = N + 1` la versión nueva:
 
 ```text
 # 3.1 Inventario (las filas base conservan partición y origen)
-$PY inventario_manifiesto.py --corpus C:/temp/MVP/corpus-embeddings-v<V> \
+$PY inventario_manifiesto.py --corpus C:/Users/ubf0238/source/repos/DocumentIA/corpus-embeddings-v<V> \
     --base CACHE/inventario_v<N>.csv --salida CACHE/inventario_v<V>.csv \
     --origen share-<fecha>-lote<N> --holdout hold<V>
 
@@ -50,8 +50,8 @@ $PY inventario_manifiesto.py --corpus C:/temp/MVP/corpus-embeddings-v<V> \
 $PY texto.py --inventario CACHE/inventario_v<V>.csv
 
 # 3.3 DI Layout: primero estimar; lanzar solo con sí del usuario (coste ~20 USD por lote)
-$PY di_layout.py --corpus C:/temp/MVP/corpus-embeddings-v<V> --estimar
-$PY di_layout.py --corpus C:/temp/MVP/corpus-embeddings-v<V> --lanzar --max-paginas 5
+$PY di_layout.py --corpus C:/Users/ubf0238/source/repos/DocumentIA/corpus-embeddings-v<V> --estimar
+$PY di_layout.py --corpus C:/Users/ubf0238/source/repos/DocumentIA/corpus-embeddings-v<V> --lanzar --max-paginas 5
 
 # 3.4 Refrescar texto_origen.csv con el markdown de DI (sin este paso, los embeddings leen el texto viejo)
 $PY texto.py --sin-bd --inventario CACHE/inventario_v<V>.csv

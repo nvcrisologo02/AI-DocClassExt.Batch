@@ -13,7 +13,7 @@ import truststore
 
 truststore.inject_into_ssl()
 
-CACHE = Path("C:/temp/MVP/spike-embeddings-cache")
+CACHE = Path("C:/Users/ubf0238/source/repos/DocumentIA/spike-embeddings-cache")
 CORPUS = Path("H:/Documentia/ParaNacho/Class")
 EVAL = Path(__file__).resolve().parents[1]
 GOLDEN_CSV = EVAL / "golden.csv"

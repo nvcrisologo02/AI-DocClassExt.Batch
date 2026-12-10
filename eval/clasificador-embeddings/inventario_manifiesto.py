@@ -1,6 +1,6 @@
 """Inventario del corpus nuevo etiquetado por carpeta (CODIGO/CODIGO_n.ext).
 
-Uso: python inventario_manifiesto.py [--corpus C:/temp/MVP/corpus-embeddings-v2]
+Uso: python inventario_manifiesto.py [--corpus C:/Users/ubf0238/source/repos/DocumentIA/corpus-embeddings-v2]
          [--origen share-2026-11-03] [--hilos 8] [--holdout hold2]
 Opciones: --base (inventario base, por defecto CACHE/inventario.csv, sin tocarlo),
 --salida (CSV resultante, por defecto CACHE/inventario_v2.csv; los excluidos van al mismo
@@ -114,7 +114,7 @@ def combinar(v1: list[dict], nuevas: list[dict], origen: str) -> list[dict]:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--corpus", default="C:/temp/MVP/corpus-embeddings-v2")
+    ap.add_argument("--corpus", default="C:/Users/ubf0238/source/repos/DocumentIA/corpus-embeddings-v2")
     ap.add_argument("--origen", default="share-2026-11-03")
     ap.add_argument("--hilos", type=int, default=8)
     ap.add_argument("--base", default=str(CACHE / "inventario.csv"))

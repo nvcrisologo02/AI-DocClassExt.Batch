@@ -4,9 +4,9 @@ CORR y reserva COMU para comunicaciones formales. NOTS/CUAD/CERA no se tocan (v1
 """
 import json, urllib.request, ssl
 
-CFG = r"C:/temp/MVP/DocumentIA.Batch/src/DocumentIA.Batch.Evaluation/bin/Debug/net8.0-windows/config.json"
+CFG = r"C:/Users/ubf0238/source/repos/DocumentIA/DocumentIA.Batch/src/DocumentIA.Batch.Evaluation/bin/Debug/net8.0-windows/config.json"
 BASE = "https://srbappdevdocai.azurewebsites.net/api/management/catalogotdn1"
-BACKUP = r"C:/temp/MVP/DocumentIA.Batch/eval/catalog_backup_contraste.json"
+BACKUP = r"C:/Users/ubf0238/source/repos/DocumentIA/DocumentIA.Batch/eval/catalog_backup_contraste.json"
 cfg = json.load(open(CFG, encoding="utf-8-sig"))
 KEY = cfg["Environments"][0]["FunctionKey"]
 backup = json.load(open(BACKUP, encoding="utf-8"))
