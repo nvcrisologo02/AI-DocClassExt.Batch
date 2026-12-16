@@ -5,7 +5,7 @@ La key se lee del config de eval (no se imprime).
 import json, os, urllib.request, urllib.error, ssl
 from datetime import datetime, timezone
 
-CFG = r"C:/temp/MVP/DocumentIA.Batch/src/DocumentIA.Batch.Evaluation/bin/Debug/net8.0-windows/config.json"
+CFG = r"C:/Users/ubf0238/source/repos/DocumentIA/DocumentIA.Batch/src/DocumentIA.Batch.Evaluation/bin/Debug/net8.0-windows/config.json"
 BASE = "https://srbappdevdocai.azurewebsites.net/api/management/catalogotdn1"
 cfg = json.load(open(CFG, encoding="utf-8-sig"))
 KEY = cfg["Environments"][0]["FunctionKey"]
@@ -33,7 +33,7 @@ targets = ["COMU", "CORR", "CUAD", "NOTS", "CERA"]
 
 # 2) backup reversible
 backup = {c: by[c] for c in targets}
-bpath = r"C:/temp/MVP/DocumentIA.Batch/eval/catalog_backup_contraste.json"
+bpath = r"C:/Users/ubf0238/source/repos/DocumentIA/DocumentIA.Batch/eval/catalog_backup_contraste.json"
 json.dump(backup, open(bpath, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print("backup guardado:", bpath)
 
